@@ -11,7 +11,9 @@
 
 - A compatible Android phone with Android Auto installed, updated and set up. The APK requires Android 9 or newer. Bluetooth auto-start requires Android 12 or newer with companion device support.
 - Wi-Fi hotspot service on the phone, the Tesla browser and a Bluetooth connection for calls or media.
-- The Android VPN slot available. TeslAA uses it for one local address. Another VPN can prevent startup.
+
+> [!IMPORTANT]
+> **Disconnect any other VPN on your phone before starting the TeslAA server.** TeslAA uses Android’s VPN connection to provide the local browser address. Keep other VPNs disconnected while the server is running.
 
 **Updating from Ram Auto?** Install the new APK over your existing installation. TeslAA keeps the package `com.ramproject.autobridge`, the browser address and your saved preferences. The app appears under **TeslAA** in the launcher. A build signed with a different key cannot update an existing installation.
 
@@ -26,7 +28,7 @@
 
 1. Pair the phone with the Tesla for **calls or music**. The Bluetooth phone key is a separate connection. Select the phone as the car’s audio source.
 2. Turn on the phone’s private hotspot. In the Tesla, open [Controls → Wi-Fi](https://www.tesla.com/ownersmanual/modely/en_us/GUID-1FE9620C-3D7F-4FD3-BBD9-28DD342AC150.html) and join that hotspot.
-3. Open **TeslAA** and tap **Start**. If the receiver notice opens, read it, save your choice if you agree, then tap **Start** again. Allow **Nearby devices** and select the car’s audio entry for automatic stopping, or choose **Use manual Stop**. Approve the local VPN prompt to enable the browser address.
+3. Disconnect any other VPN on the phone, then open **TeslAA** and tap **Start**. If the receiver notice opens, read it, save your choice if you agree, then tap **Start** again. Allow **Nearby devices** and select the car’s audio entry for automatic stopping, or choose **Use manual Stop**. Approve the local VPN prompt to enable the browser address.
 4. Wait for the app to report it is ready. In the Tesla browser, type the complete address below and bookmark it. Keep the `http://` prefix and the port.
 
    ```text
@@ -41,7 +43,7 @@
 
 | Action | What to do |
 | --- | --- |
-| Start | Check the head unit server and hotspot, connect the car to the phone, tap **Start** and open the bookmark. |
+| Start | Disconnect any other VPN on your phone. Check the head unit server and hotspot, connect the car to the phone, tap **Start** and open the bookmark. |
 | Resume | Reopen the same tab or bookmark. Closing the tab leaves the session running. |
 | Stop | Tap **Stop** on the phone or its notification. Stop a manually started head unit server in Android Auto and turn off a manually enabled hotspot yourself. |
 | Switch phones | Stop the first session, switch both Wi-Fi and Bluetooth to the other phone and use the same bookmark. Each phone pairs separately. |
@@ -101,7 +103,7 @@ Manufacturer sleep controls can apply separately. On OnePlus, check background a
 
 | Symptom | First check |
 | --- | --- |
-| Connection refused | Confirm the Tesla is on this phone’s hotspot and TeslAA is ready. Use the exact bookmark above. Check for an active VPN. |
+| Connection refused | Confirm the Tesla is on this phone’s hotspot and TeslAA is ready. Use the exact bookmark above. If another VPN is active on the phone, disconnect it and restart the TeslAA server. |
 | The page opens but Android Auto does not | Confirm the head unit server is running in Android Auto, accept any setup prompt on the phone and reload the page. |
 | A PIN appears on every visit | Allow cookies and use the same browser profile. After five wrong attempts, wait one minute. |
 | No audio | Select the same phone for Bluetooth media in the car. Check the phone’s audio output. |
