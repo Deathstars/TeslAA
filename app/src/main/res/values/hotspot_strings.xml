@@ -1,0 +1,6 @@
+<resources>
+    <string name="teslaa_name" translatable="false">TeslAA</string>
+    <string name="teslink_name" translatable="false">@string/teslaa_name</string>
+    <string name="hotspot_service_name">Android Auto server assistance</string>
+    <string name="hotspot_service_description">TeslAA offers two separate options on an unlocked phone. Server assistance reads the Android Auto menu to start or stop its head unit server. Automatic hotspot reads the hotspot switch in phone Settings to turn it on for your car and turn it off when the car disconnects or you tap Stop. Choose each option in TeslAA. This service never approves permissions, saves screen contents or sends them anywhere. You can turn it off here at any time.</string>
+</resources>

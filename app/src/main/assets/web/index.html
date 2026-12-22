@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>TeslAA</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/canvas-player.js" defer></script>
+  <script src="/projection-audio.js" defer></script>
+  <script src="/projection.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="view active" aria-labelledby="home-title">
+      <form id="pairing" autocomplete="off">
+        <h1 id="home-title">Android Auto</h1>
+        <p id="connection-status" role="status" aria-live="polite">Opening Android Auto…</p>
+        <div id="code-entry" hidden>
+          <label for="pairing-code">Six-digit PIN from TeslAA</label>
+          <input id="pairing-code" type="text" inputmode="numeric" autocomplete="off"
+                 maxlength="6" pattern="[0-9]{6}" required disabled spellcheck="false" dir="ltr">
+          <p>Pair only a trusted browser. It can connect automatically on future drives.</p>
+        </div>
+        <button type="submit" id="android-auto" hidden>Retry</button>
+        <button type="button" id="test-touch" hidden>Test touch</button>
+        <a hidden download="TeslAA-source.zip" href="/api/projection/ram-source.zip" id="sources">TeslAA source · AGPLv3+</a>
+      </form>
+    </section>
+
+    <section id="projection" class="view" aria-label="Android Auto">
+      <div class="panel projection-panel" id="projection-panel">
+        <div id="projection-surface">
+          <div id="projection-canvas" hidden></div>
+          <video id="projection-video" playsinline muted aria-label="Android Auto projection"></video>
+        </div>
+        <section id="compact-media" aria-label="Media playback" hidden>
+          <div class="track"><small id="compact-source"></small><strong id="compact-title">Media</strong><span id="compact-artist"></span></div>
+          <div class="media-buttons">
+            <button type="button" data-media-key="0" aria-label="Previous track">⏮</button>
+            <button type="button" data-media-key="1" aria-label="Play music">▶</button>
+            <button type="button" data-media-key="2" aria-label="Next track">⏭</button>
+          </div>
+        </section>
+        <div id="projection-message">
+          <p id="projection-status" role="status" aria-live="polite">Opening Android Auto…</p>
+          <button class="action secondary" id="projection-retry" type="button" hidden>Retry video</button>
+        </div>
+        <div id="projection-tray" hidden>
+          <button type="button" class="back">← Home</button>
+        <div id="projection-controls" hidden>
+          <button type="button" class="action secondary" id="projection-toggle">Pause</button>
+          <input id="projection-seek" type="range" min="0" max="0" step="0.05" value="0" aria-label="Seek in buffered projection">
+          <button type="button" class="action secondary" id="projection-live">Go live</button>
+          <button type="button" class="action secondary" id="projection-sound" hidden>Enable sound</button>
+          <button type="button" class="action secondary" id="projection-fullscreen">Fullscreen</button>
+          <button type="button" class="action secondary" id="projection-layout" aria-pressed="false" hidden>Media below</button>
+          <span id="projection-engine"></span>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<resources>
+    <bool name="ram_supports_companion">false</bool>
+    <string name="ram_automatic_start">Start server on car Bluetooth</string>
+    <string name="ram_start_description">Start the web server when the selected car connects for calls or music. Once linked, open Settings again to set up Automatic hotspot.</string>
+    <string name="ram_start_enabled">Watching %1$s for calls or music. Android Auto waits for the paired browser. Start the head unit server in Android Auto before using Bluetooth auto-start.</string>
+    <string name="ram_start_unsupported">Requires Android 12 or later and companion device support.</string>
+    <string name="ram_start_repair">Auto-start needs attention. Check Nearby devices and toggle this option off and on to reconnect the car.</string>
+    <string name="ram_auto_hotspot">Automatic hotspot</string>
+    <string name="ram_hotspot_description">TeslAA turns on the hotspot for your car. It turns off only a hotspot it started, after 30 seconds disconnected or when you tap Stop. You may need to unlock the phone.</string>
+    <string name="ram_hotspot_consent_title">Allow automatic hotspot for %1$s?</string>
+    <string name="ram_hotspot_consent">When your car connects for calls or music, TeslAA can open phone Settings, read the hotspot switch and turn it on. It turns off only a hotspot it started, after 30 seconds disconnected or when you tap Stop.\n\nOn your unlocked phone, TeslAA uses the Accessibility service named Android Auto server assistance. You approve hotspot and server changes separately. Screen contents are never stored or sent. If your phone asks for confirmation or the switch cannot be found, use Permissions → Hotspot settings.\n\nUse a password-protected hotspot. Turning off either Automatic hotspot or Bluetooth auto-start leaves the current hotspot as it is.</string>
+    <string name="ram_hotspot_allow">Allow</string>
+    <string name="ram_hotspot_accessibility">Open Accessibility settings</string>
+    <string name="ram_hotspot_accessibility_help">In Accessibility, enable Android Auto server assistance for TeslAA.</string>
+    <string name="ram_hotspot_ready">Automatic hotspot enabled.</string>
+    <string name="ram_hotspot_disabled">Automatic hotspot off. The current hotspot stays as it is.</string>
+    <string name="ram_settings">Settings</string>
+    <string name="ram_display_size">Display size</string>
+    <string name="ram_resolution">Resolution</string>
+    <string name="ram_display_choice">%1$s\n%2$s</string>
+    <string name="ram_change_display">Change %1$s and restart projection?</string>
+    <string name="ram_display_busy">Wait for the current change to finish, then try again.</string>
+    <string name="ram_keep_running">Do not disconnect automatically</string>
+    <string name="ram_stop_manual">The web server stays on when car Bluetooth disconnects. Automatic hotspot still follows the car connection. Tap Stop when finished.</string>
+    <string name="ram_stop_timed">TeslAA stops after 30 seconds without the selected car’s Bluetooth connection.</string>
+    <string name="ram_stop_setup">Choose your Tesla in Permissions → Car Bluetooth to use the 30-second timer.</string>
+    <string name="ram_done">Done</string>
+</resources>

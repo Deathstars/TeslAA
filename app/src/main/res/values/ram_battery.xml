@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="battery_title">Battery optimization</string>
+    <string name="battery_advice">Battery use for Bluetooth auto-start</string>
+    <string name="battery_restricted">Restricted</string>
+    <string name="battery_optimized">Optimized</string>
+    <string name="battery_unrestricted">Unrestricted</string>
+    <string name="battery_unknown">Unknown</string>
+    <string name="battery_restricted_info">Android restricts background activity. TeslAA may miss the car connection. For more reliable automatic starts, allow background use and choose Unrestricted if available. This can use more battery. You can still tap Start manually.</string>
+    <string name="battery_optimized_info">This setting usually works. If Bluetooth auto-start is delayed or missed, try Unrestricted. It can use more battery. Changing this is optional.</string>
+    <string name="battery_unrestricted_info">Android exempts TeslAA from most battery optimizations. No change is needed.</string>
+    <string name="battery_unknown_info">Android could not confirm the battery setting. You can check it manually. You can still tap Start manually.</string>
+    <string name="battery_samsung">On Samsung, check whether TeslAA is in Sleeping apps or Deep sleeping apps. You can add it to Never sleeping apps.</string>
+    <string name="battery_oneplus">On OnePlus, look for Allow background activity under app battery usage.</string>
+    <string name="battery_find">In TeslAA’s app info, open Battery or App battery usage.</string>
+    <string name="battery_open">Open battery settings</string>
+    <string name="battery_keep">Keep current setting</string>
+</resources>

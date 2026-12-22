@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="com.teslahub.app.MainActivity" android:exported="false" />
+        <service android:name="com.teslahub.app.CarCompanionService" android:enabled="@bool/ram_supports_companion"
+            android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE" android:exported="true">
+            <intent-filter>
+                <action android:name="android.companion.CompanionDeviceService"/>
+            </intent-filter>
+        </service>
+        <receiver android:name="com.teslahub.app.CarRestoreReceiver" android:enabled="@bool/ram_supports_companion" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

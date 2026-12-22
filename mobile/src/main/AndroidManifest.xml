@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <application android:name="com.andrerinas.openheadunit.App" android:allowBackup="false"
+        android:icon="@drawable/ic_tesla_hub" android:label="@string/teslaa_name" android:usesCleartextTraffic="false">
+        <activity android:name="com.ramproject.autobridge.RamLauncher" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:name="com.teslahub.app.MainActivity" android:targetActivity="com.ramproject.autobridge.RamLauncher" android:exported="false"/>
+        <service android:name="com.andrerinas.openheadunit.automation.TeslinkReceiverService"
+            android:exported="false" android:process=":projection"/>
+        <!-- Removal marker only. This class must not appear as an exported service in the merged app. -->
+        <service android:name="com.google.android.gms.nearby.exposurenotification.WakeUpService" tools:node="remove"/>
+        <provider tools:node="removeAll"/>
+        <receiver tools:node="removeAll"/>
+        <service android:name="com.ramproject.autobridge.RamCompanionService" android:enabled="@bool/ram_supports_companion"
+            android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE" android:exported="true">
+            <intent-filter>
+                <action android:name="android.companion.CompanionDeviceService"/>
+            </intent-filter>
+        </service>
+        <receiver android:name="com.ramproject.autobridge.RamRestoreReceiver" android:enabled="@bool/ram_supports_companion" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
