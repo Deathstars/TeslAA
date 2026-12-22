@@ -1,6 +1,6 @@
 # TeslAA
 
-**Run Android Auto in the Tesla Model Y browser using your phone’s hotspot.** TeslAA runs the head unit receiver and a local web server on one Android phone. The Tesla browser displays the Android Auto picture and sends taps back to the phone. No cloud server, DNS account, second APK or change to the car is required.
+**Run Android Auto in the Tesla browser using your phone’s hotspot.** TeslAA runs the head unit receiver and a local web server on one Android phone. The Tesla browser displays the Android Auto picture and sends taps back to the phone. No cloud server, DNS account, second APK or change to the car is required.
 
 [**Download TeslAA 0.1.18 debug APK**](https://github.com/Deathstars/TeslAA/releases/download/v0.1.18/TeslAA-0.1.18-debug.apk) · [Release notes and checksums](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.18) · [Build from source](#build-from-source)
 
