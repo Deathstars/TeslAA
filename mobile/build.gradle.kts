@@ -14,8 +14,8 @@ android {
         applicationId = "com.ramproject.autobridge"
         minSdk = 28
         targetSdk = 36
-        versionCode = 19
-        versionName = "0.1.18"
+        versionCode = 20
+        versionName = "0.1.19"
         buildConfigField("String", "AVAILABLE_LOCALES", "\"en\"")
         buildConfigField("String", "GIT_SHA", "\"4ee1d58f6cf7-ram1\"")
         buildConfigField("boolean", "TESLINK_HEADLESS", "true")

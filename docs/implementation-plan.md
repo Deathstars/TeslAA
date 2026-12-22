@@ -1,6 +1,8 @@
 # Implementation plan
 
-**Current build 0.1.18.** First public TeslAA debug build. The Android app was renamed from Ram Auto to TeslAA. The inactive DNS setup has no default hostname. The local browser address, pairing, preferences and Android package ID are unchanged.
+**Current build 0.1.19.** Android Auto defaults to 720p (1280 × 720) at 30 fps with 140 DPI. Users can still select 480p. Previously saved resolution and DPI choices take precedence.
+
+**Build 0.1.18.** First public TeslAA debug build. The Android app was renamed from Ram Auto to TeslAA. The inactive DNS setup has no default hostname. The local browser address, pairing, preferences and Android package ID are unchanged.
 
 **Build 0.1.17.** Permissions includes an optional battery check and a shortcut to the app’s system settings. Offer advice once for Restricted or Optimized after Bluetooth auto-start setup. Existing links qualify on the next idle foreground opening. Keep startup independent of the check and leave all battery changes to the user.
 

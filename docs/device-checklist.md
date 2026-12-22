@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Implementation plan](implementation-plan.md)
 
-**Version 0.1.18 needs a parked test.** Use this sheet while safely parked. Run each column with only that phone's hotspot active, then test switching with both phones present. Mark each result Pass, Fail or Skipped. Record the first failed step and a short error message. Keep names, addresses, hotspot passwords, pairing codes and destinations out of the sheet.
+**Version 0.1.19 needs a parked test.** Use this sheet while safely parked. Run each column with only that phone's hotspot active, then test switching with both phones present. Mark each result Pass, Fail or Skipped. Record the first failed step and a short error message. Keep names, addresses, hotspot passwords, pairing codes and destinations out of the sheet.
 
 | Record before testing | OnePlus | Samsung Galaxy |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ try {
 | Tesla opens the page and pairs with phone approval | — | — |
 | Tesla plays live video and registers center and corner taps | — | — |
 | At 480p and 720p, tap near the top right of the picture. Verify Android Auto receives the tap and there is no Controls button | — | — |
-| Open the gear. A new installation shows 480p and 140 DPI · Smallest. An upgrade keeps a saved DPI. Labels are readable and corner taps align with the map | — | — |
+| Open the gear. A new installation shows 720p and 140 DPI · Smallest. An upgrade keeps an explicitly saved 480p choice and saved DPI. Labels are readable and corner taps align with the map | — | — |
 | From 140 DPI · Smallest, select 220 DPI · Larger and tap Set during projection. Check that the button shows the saved size. The bookmark stays visible, the browser reconnects without a PIN, controls grow and taps stay aligned | — | — |
-| In Settings, change Resolution from 480p to 720p and back while parked. Check the four corners and center. The compact layout option appears only at 720p when supported by the window shape | — | — |
+| In Settings, change Resolution from 720p to 480p and back while parked. Check the four corners and center. The compact layout option appears only at 720p when supported by the window shape | — | — |
 | Reopen the app and check the saved resolution and DPI. Cancel a change and confirm the current projection continues | — | — |
 | Change size with the server off and verify that it waits for Start. Stop during a restart and check that it stays stopped | — | — |
 | Pan, zoom and navigation respond promptly without pauses or audio skips | — | — |

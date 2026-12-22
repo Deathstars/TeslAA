@@ -18,8 +18,9 @@ class ProjectionDpiPreferenceTest {
         val phoneResolution = prefs.resolution
         try {
             store.edit().remove(key).apply()
-            assertEquals(480, prefs.projectionResolution)
-            for (height in listOf(720, 480)) {
+            assertEquals(720, prefs.projectionResolution)
+            assertFalse(store.contains(key))
+            for (height in listOf(480, 720)) {
                 prefs.projectionResolution = height
                 NetworkControl.restartForDisplayChange()
                 val reloaded = HubPreferences(ctx)
@@ -30,7 +31,7 @@ class ProjectionDpiPreferenceTest {
                 assertFalse(HubRuntime.serviceRunning)
             }
             store.edit().putInt(key, 1080).apply()
-            assertEquals(480, prefs.projectionResolution)
+            assertEquals(720, prefs.projectionResolution)
         } finally {
             if (old == null) store.edit().remove(key).apply()
             else store.edit().putInt(key, old).apply()

@@ -3,7 +3,7 @@ package com.teslahub.app
 
 /** The saved value is the height of a native Android Auto video profile. */
 object ProjectionResolution {
-    const val DEFAULT = 480
+    const val DEFAULT = 720
     val choices = listOf(480, 720)
 
     fun validated(value: Int) = value.takeIf { it in choices } ?: DEFAULT

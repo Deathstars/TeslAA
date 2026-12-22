@@ -39,12 +39,12 @@ class TeslaDisplayProfileTest {
             TeslaDisplayProfile.select(180, height)
             screen.initTeslaDisplay()
 
-            val type = if (height == 720) VideoCodecResolutionType._1280x720 else VideoCodecResolutionType._800x480
+            val type = if (height == 480) VideoCodecResolutionType._800x480 else VideoCodecResolutionType._1280x720
             assertEquals(type, screen.negotiatedResolutionType)
             assertNull(VideoFallbackPolicy.fallbackFor(type))
             assertFalse(screen.hasOfferedFallback())
-            assertEquals(if (height == 720) 1280 else 800, screen.getNegotiatedWidth())
-            assertEquals(if (height == 720) 720 else 480, screen.getNegotiatedHeight())
+            assertEquals(if (height == 480) 800 else 1280, screen.getNegotiatedWidth())
+            assertEquals(if (height == 480) 480 else 720, screen.getNegotiatedHeight())
             assertEquals(TeslaDisplayProfile.resolution.width, screen.getNegotiatedWidth())
             assertEquals(TeslaDisplayProfile.resolution.height, screen.getNegotiatedHeight())
             assertEquals(0, screen.getWidthMargin())
@@ -55,7 +55,6 @@ class TeslaDisplayProfileTest {
     }
 
     @Test fun native480pIgnoresRememberedCompactLayoutAndPreservesTouchAtEveryEdge() {
-        assertEquals(480, ProjectionResolution.DEFAULT)
         val top = ReceiverBridge.COMPACT_VERTICAL_INSET
         TeslaDisplayProfile.select(140, 720)
         assertEquals(ReceiverBridge.Insets(100, top), TeslaDisplayProfile.insets(100, top))

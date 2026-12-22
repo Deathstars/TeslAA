@@ -1,4 +1,4 @@
-# Model Y browser connection in TeslAA 0.1.18
+# Model Y browser connection in TeslAA 0.1.19
 
 Use the saved bookmark `http://169.254.77.1:8765/` on both phones. Keep the exact scheme and port. The phone shows the bookmark while the server is running, including during retries and after pairing. Check the status above the address to see when the server is ready.
 
@@ -45,4 +45,4 @@ With the switch off, a 30-second countdown starts when the selected Tesla is dis
 
 The regular bookmark has no Controls overlay. To open the player tray while parked, append `#player` to the bookmark address. Return to the regular bookmark to hide the tray.
 
-Tap the gear on the phone. **Resolution** offers **480p (800 × 480)** by default or **720p (1280 × 720)**, both at 30 fps. The compact media layout requires 720p. **Display size** changes the size of controls independently, starting at **140 DPI · Smallest** unless you already saved a different size. Tap **Set** to save the value. During projection this also restarts the session. The paired browser should reconnect. Reload the same bookmark if needed. Check touch accuracy in the center and corners. Try a map pan, a zoom and a route preview while parked. Check for stutter, delayed responses or audio interruptions. The browser uses shorter playback buffers for live video. Compare on the same phone with an actual Android Auto session before assuming any improvement.
+Tap the gear on the phone. **Resolution** offers **720p (1280 × 720)** by default or **480p (800 × 480)**, both at 30 fps. An upgrade keeps your saved resolution. The compact media layout requires 720p. **Display size** changes the size of controls independently, starting at **140 DPI · Smallest** unless you already saved a different size. Tap **Set** to save the value. During projection this also restarts the session. The paired browser should reconnect. Reload the same bookmark if needed. Check touch accuracy in the center and corners. Try a map pan, a zoom and a route preview while parked. Check for stutter, delayed responses or audio interruptions. The browser uses shorter playback buffers for live video. Compare on the same phone with an actual Android Auto session before assuming any improvement.

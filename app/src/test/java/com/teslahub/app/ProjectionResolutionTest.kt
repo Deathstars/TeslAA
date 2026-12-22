@@ -7,13 +7,22 @@ import org.junit.Test
 class ProjectionResolutionTest {
     @Test fun nativeChoicesAndDefault() {
         assertEquals(listOf(480, 720), ProjectionResolution.choices)
-        assertEquals(480, ProjectionResolution.DEFAULT)
-        assertEquals(listOf("480p · 800 × 480 (default)", "720p · 1280 × 720"),
+        assertEquals(720, ProjectionResolution.DEFAULT)
+        assertEquals(listOf("480p · 800 × 480", "720p · 1280 × 720 (default)"),
             ProjectionResolution.choices.map(ProjectionResolution::pickerLabel))
+    }
+
+    @Test fun explicitChoicesKeepTheirNativeDimensions() {
+        assertEquals(480, ProjectionResolution.validated(480))
+        assertEquals(800, ProjectionResolution.width(480))
         assertEquals(720, ProjectionResolution.validated(720))
+        assertEquals(1280, ProjectionResolution.width(720))
+    }
+
+    @Test fun invalidHeightsFallBackTo720p() {
         for (bad in listOf(0, -1, 481, 1080)) {
-            assertEquals(480, ProjectionResolution.validated(bad))
-            assertEquals(800, ProjectionResolution.width(bad))
+            assertEquals(720, ProjectionResolution.validated(bad))
+            assertEquals(1280, ProjectionResolution.width(bad))
         }
     }
 

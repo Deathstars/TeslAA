@@ -1,6 +1,6 @@
 # TeslAA licenses and modifications
 
-**22 December 2026 · Version 0.1.18.** This project adapts Teslink and Open Headunit into one Android app, distributed as TeslAA. Earlier prototypes used the name Ram Auto. The application ID remains `com.ramproject.autobridge`.
+**22 December 2026 · Version 0.1.19.** This project adapts Teslink and Open Headunit into one Android app, distributed as TeslAA. Earlier prototypes used the name Ram Auto. The application ID remains `com.ramproject.autobridge`.
 
 ## License and attribution
 

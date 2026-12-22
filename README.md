@@ -1,8 +1,8 @@
 # TeslAA
 
-**Run Android Auto in the Tesla browser using your phone’s hotspot.** TeslAA runs the head unit receiver and a local web server on one Android phone. The Tesla browser displays the Android Auto picture and sends taps back to the phone. No cloud server, DNS account, second APK or change to the car is required.
+**Run Android Auto in the Tesla browser using your phone’s hotspot.** TeslAA runs the head unit receiver and a local web server on one Android phone. The Tesla browser displays Android Auto at **720p by default** and sends taps back to the phone. No cloud server, DNS account, second APK or change to the car is required.
 
-[**Download TeslAA 0.1.18 debug APK**](https://github.com/Deathstars/TeslAA/releases/download/v0.1.18/TeslAA-0.1.18-debug.apk) · [Release notes and checksums](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.18) · [Build from source](#build-from-source)
+[**Download TeslAA 0.1.19 debug APK**](https://github.com/Deathstars/TeslAA/releases/download/v0.1.19/TeslAA-0.1.19-debug.apk) · [Release notes and checksums](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.19) · [Build from source](#build-from-source)
 
 > [!IMPORTANT]
 > This is an experimental debug build. Set it up and test it while parked. The browser connection uses unencrypted HTTP. Use a password-protected hotspot with only trusted devices. Never expose port 8765 to the internet.
@@ -15,11 +15,11 @@
 > [!IMPORTANT]
 > **Disconnect any other VPN on your phone before starting the TeslAA server.** TeslAA uses Android’s VPN connection to provide the local browser address. Keep other VPNs disconnected while the server is running.
 
-**Updating from Ram Auto?** Install the new APK over your existing installation. TeslAA keeps the package `com.ramproject.autobridge`, the browser address and your saved preferences. The app appears under **TeslAA** in the launcher. A build signed with a different key cannot update an existing installation.
+**Updating from TeslAA or Ram Auto?** Install the new APK over your existing installation. TeslAA keeps the package `com.ramproject.autobridge`, the browser address and your saved preferences. The app appears under **TeslAA** in the launcher. A build signed with a different key cannot update an existing installation.
 
 ## Installation
 
-1. On the phone, open the [GitHub release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.18). Under **Assets**, download `TeslAA-0.1.18-debug.apk`. The source archives are for developers.
+1. On the phone, open the [GitHub release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.19). Under **Assets**, download `TeslAA-0.1.19-debug.apk`. The source archives are for developers.
 2. Open the downloaded APK. If Android asks, allow the browser or file manager you used to [install apps from this source](https://support.google.com/android/answer/9457058?hl=en). Install the app and turn that permission off again afterward.
 3. Open **TeslAA → Permissions → Android Auto settings**. Scroll to **Version**, expand it, tap **Version and permission info** ten times and confirm [Android Auto developer mode](https://developer.android.com/training/cars/testing). You only need to do this once.
 4. In Android Auto’s three-dot menu, choose **Start head unit server**. If you see **Stop head unit server**, it is already running. Leave it on for the first test.
@@ -61,10 +61,12 @@ Choose a value and tap **Set**. If projection is active, TeslAA restarts it usin
 
 | Setting | Choices |
 | --- | --- |
-| Resolution | **480p** (800 × 480, default) or **720p** (1280 × 720). Both request H.264 at 30 fps. |
+| Resolution | **720p** (1280 × 720, default) or **480p** (800 × 480). Both request H.264 at 30 fps. |
 | Display size | **140 DPI** (Smallest, default), 160 (Small), 180 (Medium), 200 (Large), 220 (Larger), 240 (Largest) |
 
-Try 480p if playback lags. Increase DPI for larger controls without changing the phone’s display settings. The normal bookmark keeps the picture clear. Append `#player` to the address for optional playback tools while parked. The compact media layout requires 720p.
+New installations and upgrades without a saved resolution start at **720p**. If you previously saved 480p, choose **Settings → Resolution → 720p** and tap **Set** to switch. Try 480p if playback lags.
+
+Increase DPI for larger controls without changing the phone’s display settings. The normal bookmark keeps the picture clear. Append `#player` to the address for optional playback tools while parked. The compact media layout requires 720p.
 
 ### Bluetooth auto-start and stop
 
@@ -137,4 +139,4 @@ The local VPN provides a stable browser address. It does not encrypt the browser
 
 TeslAA is an independent community project, unaffiliated with Tesla or Google. It builds on [Teslink](https://github.com/pedro26santos/Teslink/tree/575af3f4794827c2496f04100665423be46d566f) and [Open Headunit](https://github.com/andreknieriem/open-headunit/tree/4ee1d58f6cf7f39f7dc0a6ef93509553401ec6aa). See the [AGPL-3.0-or-later license](LICENSE), [credits and modifications](LICENSE_NOTICES.md), [Michael A. Reid’s notice](third_party/open-headunit/COPYRIGHT_MICHAEL_REID_GPLv3AFFERO.txt) and [third-party notices](docs/third-party-notices.md).
 
-The [release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.18) includes the matching project source and receiver preparation script. A paired browser can also use `#player` → **Home** → **TeslAA source** to download the source embedded in the APK.
+The [release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.19) includes the matching project source and receiver preparation script. A paired browser can also use `#player` → **Home** → **TeslAA source** to download the source embedded in the APK.

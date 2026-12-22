@@ -1,6 +1,6 @@
 # TeslAA dependency inventory
 
-This inventory covers the 0.1.18 debug build. It records the controller, receiver, browser code and selected runtime dependencies. The [license texts](third-party-licenses.md) include notices supplied by the upstream projects and dependency archives. The [project notices](../LICENSE_NOTICES.md) identify changes to the integrated application and explain which historical components have been removed.
+This inventory covers the 0.1.19 debug build. It records the controller, receiver, browser code and selected runtime dependencies. The [license texts](third-party-licenses.md) include notices supplied by the upstream projects and dependency archives. The [project notices](../LICENSE_NOTICES.md) identify changes to the integrated application and explain which historical components have been removed.
 
 ## Controller and receiver
 
@@ -22,7 +22,7 @@ The WebAssembly file matches the npm release byte for byte. The module and notic
 
 The Android archive [Conscrypt 2.6.1](https://repo.maven.apache.org/maven2/org/conscrypt/conscrypt-android/2.6.1/) supplies `libconscrypt_jni.so`. See the [Conscrypt source](https://github.com/google/conscrypt/tree/2.6.1), [build instructions](https://github.com/google/conscrypt/blob/2.6.1/BUILDING.md) and [Conscrypt notices](third-party-licenses.md#conscrypt-261-notice) including Netty and Apache Harmony. The archive’s `org/conscrypt/conscrypt.properties` identifies [BoringSSL 5ac7567](https://github.com/google/boringssl/tree/5ac7567c234514157a504ff3fbedc0f5eddbf678). See the [BoringSSL license](third-party-licenses.md#boringssl-license).
 
-The following checksums identify the packaged files in the 0.1.17 reference APK. The 0.1.18 build uses the same decoder and Conscrypt dependency. Compare extracted files when rebuilding. All four Android native libraries matched the original Conscrypt AAR bytes.
+The following checksums identify the packaged files in the 0.1.17 reference APK. The 0.1.19 build uses the same decoder and Conscrypt dependency. Compare extracted files when rebuilding. All four Android native libraries matched the original Conscrypt AAR bytes.
 
 | Packaged path | SHA-256 |
 | --- | --- |

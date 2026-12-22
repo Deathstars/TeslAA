@@ -1,6 +1,6 @@
-# TeslAA 0.1.18 development notes
+# TeslAA 0.1.19 development notes
 
-The user reported that the bookmarked Tesla address worked in the Model Y after ordinary address and DuckDNS tests were refused. The earlier build already requested 1280×720 at 30 fps. This build offers 480p and 720p with six Android Auto densities from 140 to 240 DPI. Each new receiver connection reads both saved values from its startup message. The default resolution is 480p. The default is 140 DPI (Smallest). A saved selection takes precedence on each phone. No improvement has been measured in the car yet.
+The user reported that the bookmarked Tesla address worked in the Model Y after ordinary address and DuckDNS tests were refused. The earlier build already requested 1280×720 at 30 fps. This build offers 480p and 720p with six Android Auto densities from 140 to 240 DPI. Each new receiver connection reads both saved values from its startup message. The defaults are 720p and 140 DPI (Smallest). A saved selection takes precedence on each phone. No improvement has been measured in the car yet.
 
 ## Battery checks on real phones
 
