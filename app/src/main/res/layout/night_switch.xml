@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingVertical="11dp">
+    <Switch android:id="@+id/night_switch" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical"
+        android:drawablePadding="14dp" android:switchPadding="12dp"
+        android:fontFamily="sans-serif-medium" android:textSize="17sp"
+        android:textColor="@color/night_white" android:thumbTint="@color/night_white"
+        android:trackTint="@color/night_toggle" android:trackTintMode="src_in"
+        android:track="@drawable/night_switch_track" android:thumb="@drawable/night_thumb"
+        android:switchMinWidth="48dp" />
+    <TextView android:id="@+id/night_explain" style="@style/NightText.Detail"
+        android:layout_marginStart="38dp" android:layout_marginTop="2dp" android:textSize="14sp" />
+</LinearLayout>

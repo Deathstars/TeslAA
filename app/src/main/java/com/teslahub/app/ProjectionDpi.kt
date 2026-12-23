@@ -13,7 +13,8 @@ object ProjectionDpi {
         240 to "Largest"
     )
     val choices = sizes.keys.toList()
-    fun label(dpi: Int) = "$dpi DPI · ${sizes.getValue(dpi)}"
+    fun sizeName(dpi: Int) = sizes.getValue(dpi)
+    fun label(dpi: Int) = "$dpi DPI · ${sizeName(dpi)}"
     fun pickerLabel(dpi: Int) = if (dpi == DEFAULT) "${label(dpi)} (default)" else label(dpi)
     fun validated(dpi: Int) = dpi.takeIf { it in choices } ?: DEFAULT
 }

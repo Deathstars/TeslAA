@@ -1,0 +1,66 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.teslahub.app.NightScene android:id="@+id/night_sky"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingTop="4dp" android:paddingBottom="12dp">
+                    <ImageButton android:id="@+id/night_back" style="@style/NightIcon"
+                        android:layout_marginStart="10dp" android:contentDescription="@string/night_back"
+                        android:src="@drawable/night_arrow_back" />
+                    <TextView style="@style/NightText" android:layout_marginStart="22dp"
+                        android:text="@string/ram_settings" android:textStyle="bold" android:textSize="37sp"
+                        android:letterSpacing="-0.025" android:fontFamily="sans-serif" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:background="@drawable/night_panel"
+                    android:paddingTop="16dp" android:paddingHorizontal="14dp">
+                    <TextView style="@style/NightText" android:drawableStart="@drawable/night_display"
+                        android:drawablePadding="12dp" android:gravity="center_vertical"
+                        android:text="@string/ram_resolution" android:labelFor="@id/night_heights" />
+                    <RadioGroup android:id="@+id/night_heights" android:orientation="horizontal"
+                        android:background="@drawable/night_track" android:padding="4dp"
+                        android:layout_marginTop="12dp" android:layout_marginBottom="14dp"
+                        android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <RadioButton android:id="@+id/night_low" style="@style/NightSegment" />
+                        <RadioButton android:id="@+id/night_high" style="@style/NightSegment" />
+                    </RadioGroup>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/night_rule" />
+                    <LinearLayout android:id="@+id/night_dpi_action"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:gravity="center_vertical" android:paddingVertical="14dp" android:focusable="true"
+                        android:background="?android:attr/selectableItemBackground">
+                        <TextView style="@style/NightText" android:layout_width="0dp"
+                            android:layout_weight="1" android:text="@string/ram_display_size"
+                            android:gravity="center_vertical" android:drawablePadding="12dp"
+                            android:drawableStart="@drawable/night_size" />
+                        <TextView android:id="@+id/night_dpi" style="@style/NightText"
+                            android:layout_width="wrap_content" android:gravity="center_vertical|end"
+                            android:layout_marginStart="6dp" android:drawableEnd="@drawable/night_chevron"
+                            android:drawablePadding="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/night_display_tip" style="@style/NightText.Detail"
+                    android:layout_marginTop="9dp" android:textSize="14sp" />
+                <TextView style="@style/NightText.Caption" android:text="@string/night_automation"
+                    android:layout_marginTop="24dp" android:layout_marginBottom="4dp" />
+                <LinearLayout android:id="@+id/night_toggles" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:divider="@drawable/night_divider" android:showDividers="middle" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <Button android:id="@+id/night_done" style="@style/NightAction"
+        android:layout_marginHorizontal="20dp" android:layout_marginVertical="12dp"
+        android:text="@string/ram_done" />
+</LinearLayout>

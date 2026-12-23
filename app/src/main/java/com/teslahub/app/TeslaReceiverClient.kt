@@ -47,6 +47,7 @@ internal object TeslaReceiverClient {
 
     val active get() = service != null
     val isStopping get() = stopping
+    val streaming get() = state == ReceiverBridge.State.VIDEO && !stopping && detail == null
     val label: String
         get() = detail ?: when (state) {
             ReceiverBridge.State.CONNECTING -> "Starting Android Auto…"

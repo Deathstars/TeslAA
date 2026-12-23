@@ -1,6 +1,8 @@
 # Implementation plan
 
-**Current build 0.1.19.** Android Auto defaults to 720p (1280 × 720) at 30 fps with 140 DPI. Users can still select 480p. Previously saved resolution and DPI choices take precedence.
+**Current build 0.1.20.** The Night home screen keeps the server controls and gear within reach. In Settings, choose a resolution and display size, then apply both with one restart. The back arrow discards pending display changes. Automation switches work independently.
+
+**Build 0.1.19.** Android Auto defaults to 720p (1280 × 720) at 30 fps with 140 DPI. Users can still select 480p. Previously saved resolution and DPI choices take precedence.
 
 **Build 0.1.18.** First public TeslAA debug build. The Android app was renamed from Ram Auto to TeslAA. The inactive DNS setup has no default hostname. The local browser address, pairing, preferences and Android package ID are unchanged.
 

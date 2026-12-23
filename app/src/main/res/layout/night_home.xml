@@ -1,0 +1,78 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.teslahub.app.NightScene android:id="@+id/night_photo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingHorizontal="24dp" android:paddingTop="18dp" android:orientation="vertical">
+                    <TextView style="@style/NightText" android:text="@string/teslaa_name"
+                        android:textStyle="bold" android:fontFamily="sans-serif" android:textSize="46sp"
+                        android:letterSpacing="-0.015" />
+                    <TextView android:id="@+id/night_vehicle" style="@style/NightText"
+                        android:layout_marginTop="6dp" android:drawableStart="@drawable/night_bluetooth"
+                        android:drawablePadding="5dp" android:gravity="center_vertical"
+                        android:ellipsize="end" android:maxLines="1" android:visibility="gone" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical"
+                android:paddingHorizontal="22dp" android:paddingVertical="14dp">
+                <TextView android:id="@+id/night_headline" style="@style/NightText"
+                    android:textSize="27sp" android:letterSpacing="-0.018"
+                    android:textStyle="bold" android:fontFamily="sans-serif"
+                    android:gravity="center_vertical" android:drawablePadding="12dp"
+                    android:accessibilityLiveRegion="polite" />
+                <TextView android:id="@+id/night_status" style="@style/NightText.Detail"
+                    android:layout_marginTop="10dp" android:textSize="17sp" android:drawablePadding="10dp"
+                    android:gravity="center_vertical" />
+                <TextView android:id="@+id/night_bluetooth_status" style="@style/NightText.Detail"
+                    android:layout_marginTop="6dp" android:visibility="gone" />
+
+                <LinearLayout android:id="@+id/night_address_panel" android:orientation="vertical"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:background="@drawable/night_panel"
+                    android:paddingHorizontal="16dp" android:paddingVertical="13dp" android:visibility="gone">
+                    <TextView style="@style/NightText.Caption" android:text="@string/night_address_label" />
+                    <TextView android:id="@+id/night_address" style="@style/NightText"
+                        android:layout_marginTop="5dp" android:minHeight="30dp"
+                        android:textDirection="ltr" android:gravity="start|center_vertical"
+                        android:textSize="20sp" android:textStyle="bold"
+                        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp"
+                        android:autoSizeMaxTextSize="21sp" android:autoSizeStepGranularity="1sp"
+                        android:maxLines="1" />
+                    <TextView android:id="@+id/night_pin" style="@style/NightText"
+                        android:layout_marginTop="9dp" android:textSize="28sp" android:textDirection="ltr"
+                        android:letterSpacing="0.055" android:textColor="@color/night_mint"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingVertical="10dp">
+        <Button android:id="@+id/night_primary" style="@style/NightAction"
+            android:gravity="start|center_vertical" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:gravity="center_vertical">
+            <Button android:id="@+id/night_permissions" style="@style/NightText"
+                android:layout_width="wrap_content" android:minHeight="52dp"
+                android:gravity="center_vertical|start" android:background="?android:attr/selectableItemBackground"
+                android:drawableStart="@drawable/night_shield" android:drawablePadding="10dp"
+                android:text="@string/night_permissions" android:textAllCaps="false" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton android:id="@+id/night_settings_button" style="@style/NightIcon"
+                android:background="@drawable/night_round" android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/night_gear" android:contentDescription="@string/ram_settings" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

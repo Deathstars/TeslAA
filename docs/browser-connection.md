@@ -1,4 +1,4 @@
-# Model Y browser connection in TeslAA 0.1.19
+# Model Y browser connection in TeslAA 0.1.20
 
 Use the saved bookmark `http://169.254.77.1:8765/` on both phones. Keep the exact scheme and port. The phone shows the bookmark while the server is running, including during retries and after pairing. Check the status above the address to see when the server is ready.
 

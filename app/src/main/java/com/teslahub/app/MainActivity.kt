@@ -6,27 +6,14 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.ColorStateList
-import android.graphics.Color
-import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.view.Gravity
-import android.view.View
 import android.view.WindowManager
 import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.ImageButton
-import android.widget.Switch
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
 import android.widget.Toast
 
 /** Phone setup and separate consent for each kind of Settings assistance. */
@@ -34,15 +21,8 @@ open class MainActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())
     private val prefs by lazy { HubPreferences(this) }
     private val options by lazy { getSharedPreferences("ram_ui", MODE_PRIVATE) }
-    private val navy = Color.rgb(21, 47, 61)
-    private val green = Color.rgb(0, 101, 94)
-    private lateinit var panel: LinearLayout
-    private lateinit var status: TextView
-    private lateinit var address: TextView
-    private lateinit var pairing: TextView
-    private lateinit var carStatus: TextView
-    private lateinit var primary: Button
-    private lateinit var permissions: Button
+    private lateinit var home: NightHome
+    private var settingsDialog: NightSettings? = null
     private var message: String? = null
     private var batteryDialog: AlertDialog? = null
     private var resumed = false
@@ -54,87 +34,24 @@ open class MainActivity : Activity() {
         override fun run() { render(); main.postDelayed(this, 1000) }
     }
 
-    private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
-    private fun add(view: View, gap: Int) {
-        panel.addView(view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(gap) })
-    }
-    private fun label(value: String, size: Float, gap: Int, bold: Boolean = false) =
-        TextView(this).apply {
-            text = value
-            textSize = size
-            gravity = Gravity.CENTER
-            setTextColor(navy)
-            if (bold) setTypeface(typeface, Typeface.BOLD)
-            setLineSpacing(dp(2).toFloat(), 1f)
-            add(this, gap)
-        }
-    private fun styledButton(value: String, important: Boolean) = Button(this).apply {
-        text = value
-        isAllCaps = false
-        textSize = if (important) 21f else 17f
-        minHeight = dp(if (important) 66 else 54)
-        setTextColor(if (important) Color.WHITE else navy)
-        setTypeface(typeface, Typeface.BOLD)
-        background = GradientDrawable().apply {
-            cornerRadius = dp(15).toFloat()
-            setColor(if (important) green else Color.rgb(228, 238, 239))
-        }
-    }
-
-    private fun button(value: String, important: Boolean, action: () -> Unit) =
-        styledButton(value, important).apply {
-            setOnClickListener { action(); render() }
-            add(this, if (important) 30 else 12)
-        }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         ProjectionVideo.configure(this)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         pendingCar = savedInstanceState?.getString("pending_car")
         pendingVpn = savedInstanceState?.getString("action")?.let { Action.valueOf(it) }
-        panel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(26), dp(26), dp(26), dp(40))
-        }
-        val content = ScrollView(this).apply {
-            isFillViewport = true
-            addView(panel)
-        }
-        val gear = ImageButton(this).apply {
-            contentDescription = getString(R.string.ram_settings)
-            setImageResource(R.drawable.ic_ram_settings)
-            background = RippleDrawable(ColorStateList.valueOf(0x2400655E), GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.rgb(228, 238, 239))
-            }, null)
-            setOnClickListener { showSettings() }
-        }
-        setContentView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            fitsSystemWindows = true
-            setBackgroundColor(Color.rgb(248, 250, 251))
-            addView(content, LinearLayout.LayoutParams(-1, 0, 1f))
-            addView(gear, LinearLayout.LayoutParams(dp(52), dp(52)).apply {
-                gravity = Gravity.END
-                marginEnd = dp(24)
-                bottomMargin = dp(16)
-            })
-        })
-        label(getString(R.string.teslaa_name), 32f, 0, true)
-        status = label("", 17f, 12)
-        address = label(LocalRoutePolicy.binding.url, 17f, 10).apply { visibility = View.GONE }
-        carStatus = label("", 15f, 8).apply { visibility = View.GONE }
-        pairing = label("", 26f, 18, true).apply { setTextColor(green) }
-        primary = button("Start", true) {
+        setContentView(R.layout.night_home)
+        home = NightHome(this)
+        home.settings.setOnClickListener { showSettings() }
+        home.primary.setOnClickListener {
             when {
                 running() -> stop()
                 prefs.headunitServerOwned -> finishServer()
                 else -> begin(Action.START)
             }
+            render()
         }
-        permissions = button("Permissions", false) { showPermissions() }
+        home.permissions.setOnClickListener { showPermissions() }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -161,6 +78,7 @@ open class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        settingsDialog?.dismiss()
         batteryDialog?.dismiss()
         super.onDestroy()
     }
@@ -187,12 +105,9 @@ open class MainActivity : Activity() {
         val connected = projection && ProjectionVideo.hasViewer()
         val cleanup = !on && prefs.headunitServerOwned
         val stopping = TeslaReceiverClient.isStopping
-        primary.text = if (on || cleanup) "Stop" else "Start"
         val restarting = NetworkControl.restartingDisplay
-        primary.isEnabled = pendingVpn == null && (!stopping || restarting)
-        permissions.isEnabled = pendingVpn == null
-        primary.backgroundTintList = ColorStateList.valueOf(if (on || cleanup) Color.rgb(151, 54, 50) else green)
-        status.text = when {
+        home.action(on || cleanup, pendingVpn == null && (!stopping || restarting), pendingVpn == null)
+        val detail = when {
             restarting -> "Restarting Android Auto at ${prefs.projectionResolution}p · ${prefs.projectionDpi} DPI…"
             stopping -> "Stopping…"
             cleanup -> "Tap Stop to finish closing the head unit server."
@@ -203,7 +118,7 @@ open class MainActivity : Activity() {
                 ?: when {
                     prefs.carHotspotEnabled -> "Waiting for ${prefs.carName} · Automatic hotspot enabled"
                     prefs.autoStartCar != null -> "Auto-start on · ${prefs.carName}. Turn on your hotspot for the Tesla."
-                    else -> "Turn on your hotspot and connect the Tesla."
+                    else -> "Connect your Tesla to your phone’s hotspot."
                 }
             url == null -> HubRuntime.localRouteStatus.ifBlank { HubRuntime.serverError }
             test -> BrowserContact.describe()
@@ -215,17 +130,30 @@ open class MainActivity : Activity() {
             NetworkControl.waitingForClient ->
                 "Waiting for the Tesla browser. Make sure the head unit server is on, then open the bookmark."
             !projection -> AndroidAutoController.teslaLabel() + ". Tap Stop and try again."
-            connected -> "Browser connected · " + AndroidAutoController.teslaLabel()
+            connected && TeslaReceiverClient.streaming -> "Browser connected"
+            connected -> AndroidAutoController.teslaLabel()
             !ProjectionVideo.receiverReady && NetworkControl.launcherOwner != null -> AndroidAutoController.teslaLabel()
             ProjectionVideo.access.hasOwner() -> "Reopen the bookmark in your Tesla."
             else -> "Open the bookmark in your Tesla."
         }
         // The bookmark remains useful during connection retries and after pairing.
-        address.visibility = if (HubRuntime.serviceRunning) View.VISIBLE else View.GONE
-        carStatus.visibility = if (HubRuntime.serviceRunning && on && !test) View.VISIBLE else View.GONE
-        carStatus.text = HubRuntime.bluetoothStatus
-        pairing.visibility = if (code != null) View.VISIBLE else View.GONE
-        pairing.text = if (code == null) "" else "PIN  " + code
+        val live = connected && url != null && !restarting && !stopping && !test
+        val title = when {
+            restarting -> "Updating display"
+            stopping || cleanup -> "Ending session"
+            !on && (message != null || NetworkControl.routeProblem != null ||
+                HubRuntime.automationLastError != null) -> "Server off"
+            !on && prefs.autoStartCar != null -> "Auto-start enabled"
+            !on -> "Ready to start"
+            url == null -> "Tesla address"
+            test -> "Connection test"
+            code != null -> "Pair your browser"
+            live && TeslaReceiverClient.streaming -> "Android Auto active"
+            live -> "Browser connected"
+            else -> "Server running"
+        }
+        val carStatus = HubRuntime.bluetoothStatus.takeIf { HubRuntime.serviceRunning && on && !test }
+        home.show(title, detail, prefs.savedVehicleName, carStatus, code, live, HubRuntime.serviceRunning)
     }
 
     internal fun setAutoStop(enabled: Boolean) {
@@ -236,104 +164,26 @@ open class MainActivity : Activity() {
     }
 
     private fun showSettings() {
-        val details = TextView(this).apply {
-            textSize = 15f
-            setLineSpacing(dp(2).toFloat(), 1f)
+        if (settingsDialog != null) return
+        val dialog = NightSettings(this, prefs, busy = {
+            pendingVpn != null || TeslaReceiverClient.isStopping || NetworkControl.restartingDisplay
+        }) {
+            NetworkControl.restartForDisplayChange()
+            render()
         }
-        fun explain() = details.setText(when {
-            !prefs.stopOnDisconnect -> R.string.ram_stop_manual
-            prefs.carAddress == null || !CarBluetoothMonitor.permitted(this) -> R.string.ram_stop_setup
-            else -> R.string.ram_stop_timed
-        })
-        val manual = Switch(this).apply {
-            setText(R.string.ram_keep_running)
-            textSize = 17f
-            minHeight = dp(56)
-            switchPadding = dp(14)
-            isChecked = !prefs.stopOnDisconnect
-            setOnCheckedChangeListener { _, checked ->
-                setAutoStop(!checked)
-                explain()
-            }
-        }
-        explain()
+        settingsDialog = dialog
+        dialog.setOnDismissListener { settingsDialog = null }
         val selected = prefs.autoStartCar
         val supported = CarAssociation.supported(this)
-        val autoStart = Switch(this).apply {
-            setText(R.string.ram_automatic_start)
-            textSize = 17f
-            minHeight = dp(56)
-            switchPadding = dp(14)
-            isChecked = selected != null
-            isEnabled = selected != null || supported
-        }
         val linked = selected != null && CarBluetoothMonitor.permitted(this) && CarAssociation.associated(this, selected)
-        val startHelp = TextView(this).apply {
-            textSize = 15f
-            setLineSpacing(dp(2).toFloat(), 1f)
-            text = when {
-                !supported -> getString(R.string.ram_start_unsupported)
-                selected == null -> getString(R.string.ram_start_description)
-                !linked -> getString(R.string.ram_start_repair)
-                else -> getString(R.string.ram_start_enabled, prefs.carName)
-            }
+        val help = when {
+            !supported -> getString(R.string.ram_start_unsupported)
+            selected == null -> getString(R.string.night_pair_car)
+            !linked -> getString(R.string.ram_start_repair)
+            else -> getString(R.string.night_auto_car, prefs.carName)
         }
-        val hotspot = Switch(this).apply {
-            setText(R.string.ram_auto_hotspot)
-            textSize = 17f
-            minHeight = dp(56)
-            switchPadding = dp(14)
-            isChecked = prefs.carHotspotEnabled
-            isEnabled = linked || isChecked
-        }
-        val repair = if (hotspot.isChecked && linked && !HotspotController.available(this))
-            styledButton(getString(R.string.ram_hotspot_accessibility), false)
-        else null
-        val dpi = displayChoice(getString(R.string.ram_display_size), ProjectionDpi.choices,
-            prefs.projectionDpi, ProjectionDpi::label, ProjectionDpi::pickerLabel) { prefs.projectionDpi = it }
-        val resolution = displayChoice(getString(R.string.ram_resolution), ProjectionResolution.choices,
-            prefs.projectionResolution, ProjectionResolution::label, ProjectionResolution::pickerLabel) {
-            prefs.projectionResolution = it
-        }
-        val body = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(8), dp(24), dp(12))
-            addView(dpi, LinearLayout.LayoutParams(-1, -2))
-            addView(resolution, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
-            addView(autoStart, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
-            addView(startHelp, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-            if (selected != null) {
-                addView(hotspot, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
-                addView(TextView(this@MainActivity).apply {
-                    textSize = 15f
-                    setLineSpacing(dp(2).toFloat(), 1f)
-                    setText(R.string.ram_hotspot_description)
-                }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-                if (repair != null) addView(repair, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-            }
-            addView(manual, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
-            addView(details, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        }
-        val dialog = AlertDialog.Builder(this)
-            .setTitle(R.string.ram_settings)
-            .setView(ScrollView(this).apply { addView(body) })
-            .setPositiveButton(R.string.ram_done, null)
-            .show()
-        repair?.setOnClickListener {
-            dialog.dismiss()
-            openHotspotAccessibility()
-        }
-        hotspot.setOnCheckedChangeListener { _, checked ->
-            dialog.dismiss()
-            if (checked && selected != null) {
-                confirmAutomaticHotspot(selected)
-            } else {
-                HotspotController.setEnabled(this@MainActivity, false)
-                Toast.makeText(this, R.string.ram_hotspot_disabled, Toast.LENGTH_LONG).show()
-                render()
-            }
-        }
-        autoStart.setOnCheckedChangeListener { _, checked ->
+        dialog.automation(R.drawable.night_bluetooth, R.string.ram_automatic_start, help,
+            selected != null, selected != null || supported) { checked, _ ->
             dialog.dismiss()
             if (checked) {
                 if (prefs.carAddress == null || !CarBluetoothMonitor.permitted(this))
@@ -348,6 +198,32 @@ open class MainActivity : Activity() {
             }
             render()
         }
+        if (selected != null) {
+            dialog.automation(R.drawable.night_hotspot, R.string.ram_auto_hotspot,
+                getString(R.string.night_hotspot_help), prefs.carHotspotEnabled, linked || prefs.carHotspotEnabled) { checked, _ ->
+                dialog.dismiss()
+                if (checked) confirmAutomaticHotspot(selected)
+                else {
+                    HotspotController.setEnabled(this, false)
+                    Toast.makeText(this, R.string.ram_hotspot_disabled, Toast.LENGTH_LONG).show()
+                    render()
+                }
+            }
+            if (prefs.carHotspotEnabled && linked && !HotspotController.available(this)) {
+                dialog.repairHotspot { openHotspotAccessibility() }
+            }
+        }
+        fun stopHelp() = getString(when {
+            !prefs.stopOnDisconnect -> R.string.night_keep_help
+            prefs.carAddress == null || !CarBluetoothMonitor.permitted(this) -> R.string.night_choose_car
+            else -> R.string.night_stop_delay
+        })
+        dialog.automation(R.drawable.night_power, R.string.ram_keep_running,
+            stopHelp(), !prefs.stopOnDisconnect, leavesSettings = false) { checked, detail ->
+            setAutoStop(!checked)
+            detail.text = stopHelp()
+        }
+        dialog.show()
     }
 
     private fun confirmAutomaticHotspot(car: String) {
@@ -403,44 +279,6 @@ open class MainActivity : Activity() {
         }
         Toast.makeText(this, error ?: "Bluetooth auto-start on for ${prefs.carName}.", Toast.LENGTH_LONG).show()
         render()
-    }
-
-    private fun displayChoice(
-        title: String, choices: List<Int>, initial: Int,
-        label: (Int) -> String, pickerLabel: (Int) -> String, save: (Int) -> Unit
-    ): Button {
-        var current = initial
-        fun summary() = getString(R.string.ram_display_choice, title, label(current))
-        val row = styledButton(summary(), false)
-        fun busy() = pendingVpn != null || TeslaReceiverClient.isStopping || NetworkControl.restartingDisplay
-        row.setOnClickListener {
-            if (busy()) {
-                Toast.makeText(this, R.string.ram_display_busy, Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            var selected = current
-            val restart = TeslaReceiverClient.active && !NetworkControl.browserTest
-            AlertDialog.Builder(this)
-                .setTitle(if (restart) getString(R.string.ram_change_display, title) else title)
-                .setSingleChoiceItems(choices.map(pickerLabel).toTypedArray(), choices.indexOf(current)) { _, index ->
-                    selected = choices[index]
-                }
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Set") { _, _ ->
-                    if (selected == current) return@setPositiveButton
-                    if (busy()) {
-                        Toast.makeText(this, R.string.ram_display_busy, Toast.LENGTH_SHORT).show()
-                        return@setPositiveButton
-                    }
-                    save(selected)
-                    current = selected
-                    row.text = summary()
-                    NetworkControl.restartForDisplayChange()
-                    render()
-                    Toast.makeText(this, "Saved ${label(selected)}", Toast.LENGTH_SHORT).show()
-                }.show()
-        }
-        return row
     }
 
     // Advice belongs only to the idle phone screen. It never gates a session or a permission.
@@ -732,7 +570,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun help() {
-        AlertDialog.Builder(this).setTitle("TeslAA 0.1.19")
+        AlertDialog.Builder(this).setTitle("TeslAA 0.1.20")
             .setMessage("Set up while parked. Use a password-protected hotspot. Connect the Tesla to the same phone for Wi-Fi and Bluetooth.\n\nIn Android Auto, expand Version and tap Version and permission info ten times to enable developer mode. Start the head unit server in the three-dot menu or enable server assistance in Permissions.\n\nTap Start to open the web server or enable Start server on car Bluetooth in Settings. Approve the car once. If auto-start is delayed, check Permissions → Battery optimization. Changing it is optional. To manage the hotspot too, open Settings again and enable Automatic hotspot. In Accessibility, enable Android Auto server assistance if needed. Unlock the phone for hotspot changes. For manual control, use Permissions → Hotspot settings. Auto-start needs the Android Auto head unit server already running. Tap Stop to pause automatic starts until the next connection. For automatic stopping, allow Nearby devices and choose the Tesla used for calls and music. Android Auto starts once the paired browser connects. For server assistance keep the phone unlocked until then. Open " + LocalRoutePolicy.binding.url + " in the car. Enter the PIN once for each phone. This browser then opens Android Auto automatically. Use Permissions → Forget paired browsers to revoke access. The local VPN address uses unencrypted HTTP. Never enter account credentials.\n\nTap the gear to change Display size (DPI) or Resolution. Higher DPI makes controls larger. Choose 480p or 720p and tap Set. Display changes restart active projection. Defaults are 140 DPI and 720p.\n\nClosing the browser keeps TeslAA running. The server normally stops after 30 seconds without the selected car Bluetooth connection. To keep it running, tap the gear and turn on Do not disconnect automatically. Automatic hotspot has its own timer. A hotspot started by TeslAA turns off after 30 seconds disconnected or when you tap Stop.\n\nTap Stop when finished. Stop a manually started head unit server in Android Auto. Check that the hotspot is off.\n\nBuilt with Teslink and Open Headunit · AGPLv3+")
             .setPositiveButton("Done", null).show()
     }

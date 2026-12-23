@@ -1,0 +1,19 @@
+<resources>
+    <string name="night_address_label">Browser address</string>
+    <string name="night_permissions">Permissions</string>
+    <string name="night_automation">Automation</string>
+    <string name="night_back">Back</string>
+    <string name="night_set">Set</string>
+    <string name="night_restart">Set and restart</string>
+    <string name="night_height">%1$dp</string>
+    <string name="night_display_help">Change resolution or display size, then tap Set.</string>
+    <string name="night_pair_car">Link your car for calls or music to set up auto-start and hotspot control.</string>
+    <string name="night_auto_car">%1$s · Keep the head unit server on.</string>
+    <string name="night_hotspot_help">Unlock your phone to let TeslAA switch the hotspot on or off.</string>
+    <string name="night_stop_delay">Stops 30 seconds after Bluetooth disconnects.</string>
+    <string name="night_keep_help">Tap Stop to end the session. Hotspot control still follows Bluetooth.</string>
+    <string name="night_choose_car">Choose Car Bluetooth in Permissions to use the 30-second timer.</string>
+    <string name="night_discard">Discard display changes?</string>
+    <string name="night_discard_detail">Continuing will leave Settings without saving your resolution or display size.</string>
+    <string name="night_continue">Discard and continue</string>
+</resources>

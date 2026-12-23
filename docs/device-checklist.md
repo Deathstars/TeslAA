@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Implementation plan](implementation-plan.md)
 
-**Version 0.1.19 needs a parked test.** Use this sheet while safely parked. Run each column with only that phone's hotspot active, then test switching with both phones present. Mark each result Pass, Fail or Skipped. Record the first failed step and a short error message. Keep names, addresses, hotspot passwords, pairing codes and destinations out of the sheet.
+**Version 0.1.20 needs a parked test.** Use this sheet while safely parked. Run each column with only that phone's hotspot active, then test switching with both phones present. Mark each result Pass, Fail or Skipped. Record the first failed step and a short error message. Keep names, addresses, hotspot passwords, pairing codes and destinations out of the sheet.
 
 | Record before testing | OnePlus | Samsung Galaxy |
 | --- | --- | --- |

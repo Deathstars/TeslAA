@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
-        <activity android:name="com.teslahub.app.MainActivity" android:exported="false" />
+        <activity android:name="com.teslahub.app.MainActivity" android:theme="@style/NightPhone" android:exported="false" />
         <service android:name="com.teslahub.app.CarCompanionService" android:enabled="@bool/ram_supports_companion"
             android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE" android:exported="true">
             <intent-filter>

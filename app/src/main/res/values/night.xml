@@ -1,0 +1,83 @@
+<resources>
+    <color name="night_base">#050B18</color>
+    <color name="night_surface">#151F30</color>
+    <color name="night_rule">#344053</color>
+    <color name="night_muted">#BEC8D8</color>
+    <color name="night_white">#F4F7FC</color>
+    <color name="night_mint">#67E8B2</color>
+    <color name="night_blue">#3668DF</color>
+    <color name="night_amber">#FFC579</color>
+
+    <style name="NightPhone" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night_base</item>
+        <item name="android:colorBackground">@color/night_base</item>
+        <item name="android:colorBackgroundFloating">@color/night_surface</item>
+        <item name="android:statusBarColor">@color/night_base</item>
+        <item name="android:navigationBarColor">@color/night_base</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/night_mint</item>
+        <item name="android:textColorPrimary">@color/night_white</item>
+        <item name="android:textColorSecondary">@color/night_muted</item>
+        <item name="android:alertDialogTheme">@style/NightAlert</item>
+    </style>
+    <style name="NightAlert" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/night_mint</item>
+        <item name="android:colorBackgroundFloating">@color/night_surface</item>
+        <item name="android:textColorPrimary">@color/night_white</item>
+        <item name="android:textColorSecondary">@color/night_muted</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="NightText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/night_white</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="NightText.Detail">
+        <item name="android:textColor">@color/night_muted</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+    <style name="NightText.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textColor">@color/night_muted</item>
+    </style>
+    <style name="NightAction" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/night_action</item>
+        <item name="android:backgroundTint">@color/night_white</item>
+        <item name="android:minHeight">58dp</item>
+        <item name="android:textColor">@color/night_base</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="NightIcon">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+    <style name="NightSegment" parent="android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/night_segment</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/night_segment_text</item>
+    </style>
+</resources>

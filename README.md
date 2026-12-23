@@ -1,11 +1,28 @@
 # TeslAA
 
-**Run Android Auto in the Tesla browser using your phone’s hotspot.** TeslAA runs the head unit receiver and a local web server on one Android phone. The Tesla browser displays Android Auto at **720p by default** and sends taps back to the phone. No cloud server, DNS account, second APK or change to the car is required.
+**Use Android Auto in your Tesla browser over your phone’s hotspot.** TeslAA runs the Android Auto receiver and web server on your phone. Open the local address in the car to see Android Auto and control it by touch. You can start the server manually or have it start when your phone connects to the car’s Bluetooth.
 
-[**Download TeslAA 0.1.19 debug APK**](https://github.com/Deathstars/TeslAA/releases/download/v0.1.19/TeslAA-0.1.19-debug.apk) · [Release notes and checksums](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.19) · [Build from source](#build-from-source)
+One Android app handles the connection. No cloud server, domain name or vehicle modification is required.
+
+[**Download TeslAA 0.1.20 debug APK**](https://github.com/Deathstars/TeslAA/releases/download/v0.1.20/TeslAA-0.1.20-debug.apk) · [Installation](#installation) · [Release notes and checksums](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.20) · [Build from source](#build-from-source)
 
 > [!IMPORTANT]
 > This is an experimental debug build. Set it up and test it while parked. The browser connection uses unencrypted HTTP. Use a password-protected hotspot with only trusted devices. Never expose port 8765 to the internet.
+
+## Screenshots
+
+The **Night** interface keeps Start or Stop, Permissions and the settings gear within reach. While the server is running, Home shows the address to open in the Tesla browser.
+
+<p align="center">
+  <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" width="23%" alt="TeslAA Home with the blue Start button, Permissions and Settings"></a>
+  <a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" width="23%" alt="Settings with 720p and 140 DPI selected and Bluetooth automation options"></a>
+  <a href="docs/screenshots/pair.png"><img src="docs/screenshots/pair.png" width="23%" alt="First connection showing the browser address and a sample six-digit PIN"></a>
+  <a href="docs/screenshots/active.png"><img src="docs/screenshots/active.png" width="23%" alt="Active Android Auto session with Bluetooth status, browser address and Stop button"></a>
+</p>
+
+[Home](docs/screenshots/home.png) · [Settings](docs/screenshots/settings.png) · [First pairing](docs/screenshots/pair.png) · [Connected](docs/screenshots/active.png)
+
+Captured on an Android emulator. The last two screens use a sample PIN and simulated car and browser connections. Use the PIN on your own phone.
 
 ## Before you start
 
@@ -19,7 +36,7 @@
 
 ## Installation
 
-1. On the phone, open the [GitHub release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.19). Under **Assets**, download `TeslAA-0.1.19-debug.apk`. The source archives are for developers.
+1. On the phone, open the [GitHub release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.20). Under **Assets**, download `TeslAA-0.1.20-debug.apk`. The source archives are for developers.
 2. Open the downloaded APK. If Android asks, allow the browser or file manager you used to [install apps from this source](https://support.google.com/android/answer/9457058?hl=en). Install the app and turn that permission off again afterward.
 3. Open **TeslAA → Permissions → Android Auto settings**. Scroll to **Version**, expand it, tap **Version and permission info** ten times and confirm [Android Auto developer mode](https://developer.android.com/training/cars/testing). You only need to do this once.
 4. In Android Auto’s three-dot menu, choose **Start head unit server**. If you see **Stop head unit server**, it is already running. Leave it on for the first test.
@@ -57,7 +74,7 @@ Open the **gear** at the bottom right. Settings are saved on each phone.
 
 ### Resolution and display size
 
-Choose a value and tap **Set**. If projection is active, TeslAA restarts it using the same bookmark. Leave the tab open and reload if the picture does not return.
+Choose **480p** or **720p** and tap **Display size** to select a DPI. Tap **Set** to apply both choices. During projection the button reads **Set and restart**. The back arrow cancels pending display changes. Your bookmark stays the same. Leave the tab open and reload if the picture does not return.
 
 | Setting | Choices |
 | --- | --- |
@@ -139,4 +156,4 @@ The local VPN provides a stable browser address. It does not encrypt the browser
 
 TeslAA is an independent community project, unaffiliated with Tesla or Google. It builds on [Teslink](https://github.com/pedro26santos/Teslink/tree/575af3f4794827c2496f04100665423be46d566f) and [Open Headunit](https://github.com/andreknieriem/open-headunit/tree/4ee1d58f6cf7f39f7dc0a6ef93509553401ec6aa). See the [AGPL-3.0-or-later license](LICENSE), [credits and modifications](LICENSE_NOTICES.md), [Michael A. Reid’s notice](third_party/open-headunit/COPYRIGHT_MICHAEL_REID_GPLv3AFFERO.txt) and [third-party notices](docs/third-party-notices.md).
 
-The [release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.19) includes the matching project source and receiver preparation script. A paired browser can also use `#player` → **Home** → **TeslAA source** to download the source embedded in the APK.
+The [release](https://github.com/Deathstars/TeslAA/releases/tag/v0.1.20) includes the APK, SHA-256 checksums and the matching source archive with the receiver preparation script. A paired browser can also use `#player` → **Home** → **TeslAA source** to download the source embedded in the APK.
